@@ -20,10 +20,10 @@
 
     <div class="flex items-center gap-2 md:gap-3">
       <button class="rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-600 transition hover:bg-slate-50">
-        Cuentas de Usuario
+        {{ auth.session()?.email }}
       </button>
-      <button class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-500 text-xs font-semibold text-white">
-        JP
+      <button type="button" (click)="auth.logout()" class="rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-600">
+        Cerrar sesión
       </button>
     </div>
   </div>

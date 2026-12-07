@@ -2,6 +2,7 @@ import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { BURGUER_MENU } from '../../shared/constans/icon';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -11,6 +12,7 @@ import { BURGUER_MENU } from '../../shared/constans/icon';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
+  readonly auth = inject(AuthService);
   @Output() menuToggle = new EventEmitter<void>();
 
   onToggleMenu(): void {
