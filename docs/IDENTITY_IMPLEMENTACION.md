@@ -536,6 +536,22 @@ conservan los archivos; no se deshabilitan tests ni se consideran superados.
 
 ## 12. Registro de certeza y limitaciones
 
+### Inicio de integración Angular — 2026-10-06
+
+En `feature/angular-dev-frontend` se implementó el primer incremento de acceso:
+formulario de login en el layout existente, consumo de `POST /api/auth/login` y
+`GET /api/auth/me`, sesión en sessionStorage, comprobación de vencimiento,
+interceptor Bearer limitado a `/api/`, guard de las rutas del dashboard y cierre
+de sesión en la cabecera. El proxy de desarrollo apunta a `https://localhost:7025`;
+el despliegue deberá servir `/api/` mediante el mismo origen o configurar su proxy.
+Se actualizaron configuración HTTP, rutas, layout de acceso, cabecera y pruebas.
+Codex ejecutó `npm run build` satisfactoriamente y `npm test -- --watch=false`:
+cinco pruebas satisfactorias. `git diff --check` no detectó errores de espacios.
+La prueba inicial del título de Angular se alineó con el router outlet existente.
+Pendiente: validación manual con la API real, registro multiempresa y UI de
+administración de usuarios por rol/Company. No se ejecutaron pruebas SQL Server
+ni se modificaron los estados pendientes B.5.7/B.5.8.
+
 Este documento integra el historial recuperable de las conversaciones de implementación, los fragmentos de código compartidos por el usuario y los archivos de handlers y pruebas disponibles en el contexto del proyecto. **No equivale a una auditoría de todos los commits, archivos, migraciones ni resultados de CI.**
 
 Quedan sin verificación documental completa: el desglose exacto de cada subpaso 41 y 42A–42E; el catálogo definitivo de los siete roles; el estado operativo del job SUNAT; las rutas exactas de todos los endpoints de administración; el log de SQL Server de B.5.6 (confirmado por el usuario); y los resultados SQL Server de B.5.7 y de la regresión completa.
