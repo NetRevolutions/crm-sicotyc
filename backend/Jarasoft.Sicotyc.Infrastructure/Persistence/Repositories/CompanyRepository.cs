@@ -1,5 +1,6 @@
 ﻿using Jarasoft.Sicotyc.Application.Abstractions.Persistence;
 using Jarasoft.Sicotyc.Domain.Entities;
+using Jarasoft.Sicotyc.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
 namespace Jarasoft.Sicotyc.Infrastructure.Persistence.Repositories
@@ -18,14 +19,13 @@ namespace Jarasoft.Sicotyc.Infrastructure.Persistence.Repositories
                     cancellationToken);
         }
         public async Task<Company?> GetByRucAsync(
-            string ruc, 
+            Ruc ruc,
             CancellationToken cancellationToken = default)
         {
             return await context.Companies
                 .FirstOrDefaultAsync(
-                    c => c.Ruc == ruc,
+                    company => company.Ruc == ruc,
                     cancellationToken);
-
         }
 
         public async Task AddAsync(

@@ -2,6 +2,7 @@
 using Jarasoft.Sicotyc.API.Contracts.Authentication;
 using Jarasoft.Sicotyc.Application.Features.Authentication.Commands.Register;
 using Jarasoft.Sicotyc.Domain.Entities;
+using Jarasoft.Sicotyc.Domain.ValueObjects;
 using Jarasoft.Sicotyc.Infrastructure.Identity;
 using Jarasoft.Sicotyc.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
@@ -166,11 +167,12 @@ namespace Jarasoft.Sicotyc.Test.API.Authentication
             var context =
                 scope.ServiceProvider
                     .GetRequiredService<SicotycDbContext>();
+            var ruc = Ruc.Create(request.Ruc).Data!;
 
             var company =
                 await context.Companies
                     .SingleOrDefaultAsync(
-                        x => x.Ruc == request.Ruc);            
+                        x => x.Ruc == ruc);
 
             company.Should().NotBeNull();
 
@@ -268,11 +270,12 @@ namespace Jarasoft.Sicotyc.Test.API.Authentication
             var context =
                 scope.ServiceProvider
                     .GetRequiredService<SicotycDbContext>();
+            var ruc = Ruc.Create(request.Ruc).Data!;
 
             var companyExists =
                 await context.Companies
                     .AnyAsync(
-                        x => x.Ruc == request.Ruc);
+                        x => x.Ruc == ruc);
 
             companyExists.Should().BeFalse();
 
@@ -324,11 +327,11 @@ namespace Jarasoft.Sicotyc.Test.API.Authentication
             var context =
                 scope.ServiceProvider
                     .GetRequiredService<SicotycDbContext>();
+            var ruc = Ruc.Create(firstRequest.Ruc).Data!;
 
             var companies =
                 await context.Companies
-                    .Where(x =>
-                        x.Ruc == firstRequest.Ruc)
+                    .Where(x => x.Ruc == ruc)
                     .ToListAsync();
 
             companies.Should().HaveCount(1);

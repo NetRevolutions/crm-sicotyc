@@ -1,4 +1,5 @@
 ﻿using Jarasoft.Sicotyc.Domain.Entities;
+using Jarasoft.Sicotyc.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -18,6 +19,9 @@ namespace Jarasoft.Sicotyc.Infrastructure.Persistence.Configurations
                 .IsRequired();
 
             builder.Property(x => x.Ruc)
+                .HasConversion(
+                    ruc => ruc.Value,
+                    value => CreateRuc(value))
                 .HasColumnType("varchar(11)")
                 .HasMaxLength(11)
                 .IsRequired();
@@ -76,6 +80,20 @@ namespace Jarasoft.Sicotyc.Infrastructure.Persistence.Configurations
                 .WithMany()
                 .HasForeignKey(x => x.IdDist)
                 .OnDelete(DeleteBehavior.Restrict);
+        }
+
+        private static Ruc CreateRuc(string value)
+        {
+            var result = Ruc.Create(value);
+
+            if (!result.IsSuccess || result.Data is null)
+            {
+                throw new InvalidOperationException(
+                    $"El RUC almacenado '{value}' no es válido: " +
+                    string.Join("; ", result.Errors));
+            }
+
+            return result.Data;
         }
     }
 }

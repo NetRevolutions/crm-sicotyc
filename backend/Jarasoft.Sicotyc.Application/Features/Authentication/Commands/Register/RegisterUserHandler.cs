@@ -3,6 +3,7 @@ using Jarasoft.Sicotyc.Application.Abstractions.Identity;
 using Jarasoft.Sicotyc.Application.Abstractions.Persistence;
 using Jarasoft.Sicotyc.Application.Exceptions;
 using Jarasoft.Sicotyc.Domain.Entities;
+using Jarasoft.Sicotyc.Domain.ValueObjects;
 
 namespace Jarasoft.Sicotyc.Application.Features.Authentication.Commands.Register;
 
@@ -19,6 +20,13 @@ public sealed class RegisterUserHandler(
         var email = command.Email.Trim();
         var ruc = command.Ruc.Trim();
         var idDist = command.IdDist.Trim();
+        var rucResult = Ruc.Create(ruc);
+
+        if (!rucResult.IsSuccess || rucResult.Data is null)
+        {
+            throw new ValidationException(
+                string.Join("; ", rucResult.Errors));
+        }
 
         if (await identityService.EmailExistsAsync(
                 email,
@@ -34,7 +42,7 @@ public sealed class RegisterUserHandler(
         try
         {
             var company = await companyRepository.GetByRucAsync(
-                ruc,
+                rucResult.Data,
                 cancellationToken);
 
             if (company is null)
@@ -50,12 +58,20 @@ public sealed class RegisterUserHandler(
                         $"El Ubigeo '{idDist}' no existe.");
                 }
 
-                company = new Company(
-                    ruc,
+                var companyResult = Company.Create(
+                    rucResult.Data,
                     command.NombreEmpresa,
                     command.Direccion,
-                    idDist,
-                    command.CompanyEmail);
+                    email: command.CompanyEmail,
+                    idDist: idDist);
+
+                if (!companyResult.IsSuccess || companyResult.Data is null)
+                {
+                    throw new ValidationException(
+                        string.Join("; ", companyResult.Errors));
+                }
+
+                company = companyResult.Data;
 
                 await companyRepository.AddAsync(
                     company,

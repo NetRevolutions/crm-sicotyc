@@ -54,6 +54,11 @@ public sealed class GlobalExceptionHandler(
                 )
         };
 
+        if (statusCode == StatusCodes.Status500InternalServerError)
+        {
+            logger.LogError(exception, "Unhandled exception processing request.");
+        }
+
         httpContext.Response.StatusCode = statusCode;
 
         return await problemDetailsService.TryWriteAsync(
