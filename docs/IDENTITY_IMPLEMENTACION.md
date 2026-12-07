@@ -527,7 +527,7 @@ estas pruebas y el diagnóstico hasta contar con una cuenta autorizada. Se
 conservan los archivos; no se deshabilitan tests ni se consideran superados.
 
 1. **Primero inspeccionar el código actual**: no recrear handlers, DTO, repositorios ni servicios que ya existen. Priorizar `AdministratorProtectionService`, `ICompanyAdministrationLock`, `IUnitOfWork`, `IdentityService`, `IIdentityService`, `DeactivateCompanyUsersHandler`, `CompanyAdministratorsConcurrencyTests` y `SqlServerWebApplicationFactory`.
-2. Conservar **.NET 10, Clean Architecture, Identity con Guid, SQL Server y handlers sin MediatR**.
+2. Conservar **.NET 11, Clean Architecture, Identity con Guid, SQL Server y handlers sin MediatR**.
 3. Mantener el handler de desactivación masiva en `Features.Companies.Commands.DeactivateCompanyUsers`; no reintroducir el namespace duplicado bajo `Features.Users`.
 4. Mantener `ReadCommitted` y `sp_getapplock` transaccional por Company salvo que nuevas pruebas y diagnóstico SQL justifiquen un cambio; no «resolver» deadlocks con reintentos automáticos sin analizar la semántica de las operaciones.
 5. Toda operación individual que pueda reducir el número de Administrators activos debe comprobar la invariante **dentro del bloqueo**, después de reconsultar al usuario.
