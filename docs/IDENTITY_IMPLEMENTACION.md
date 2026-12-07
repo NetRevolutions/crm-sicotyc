@@ -32,6 +32,8 @@ El módulo Identity se inició en el **paso 38** y evolucionó desde la integrac
 
 ## 2. Contexto tecnológico y decisiones arquitectónicas
 
+Las versiones actuales del backend son .NET 11 y EF Core 11.x; las entradas siguientes reflejan el contexto histórico de este documento.
+
 | Área | Decisión o estado conocido |
 |---|---|
 | Backend | .NET 10, ASP.NET Core Web API, C# |

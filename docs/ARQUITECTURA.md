@@ -29,9 +29,9 @@ CRM-Sicotyc/
 
 | Componente | Tecnología/decisión |
 |---|---|
-| API | .NET 10, ASP.NET Core Web API, C# |
+| API | .NET 11, ASP.NET Core Web API, C# |
 | Casos de uso | Commands y handlers explícitos, sin MediatR |
-| ORM | EF Core 10.x |
+| ORM | EF Core 11.x |
 | Base de datos | SQL Server |
 | Consultas especializadas | Dapper, cuando corresponda a código existente |
 | Identidad | ASP.NET Core Identity, claves `Guid`, JWT |
